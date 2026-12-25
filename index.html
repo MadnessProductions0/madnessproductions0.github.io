@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Madness Productions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Madness Productions, estúdio brasileiro de jogos no Roblox. Conheça o Wobble Waiter e o ACS:GO e entre no Discord oficial.">
+<meta name="theme-color" content="#1b1829">
+<meta property="og:title" content="Madness Productions">
+<meta property="og:description" content="O único estúdio brasileiro e o Craude.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://madnessproductions0.github.io/">
+<meta property="og:image" content="https://madnessproductions0.github.io/img/wobble.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/madness.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--painel:rgba(27,24,41,.93);--topo:#1b1829;--item:#322e48;--item2:#3d3957;--tinta:#fff;--suave:#c9c4dd;--ouro:#f9c553;--verde:#00a562;--borda:rgba(255,255,255,.28)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:#15102e;color:var(--tinta);font:500 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance}
+.cena{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(14,10,34,.45),rgba(14,10,34,.68)),url(img/fundo_espaco.jpg) 50% 30%/cover}
+.larg{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* barra de botoes, como no topo do jogo */
+.barra{position:sticky;top:0;z-index:5;padding:12px 0}
+.barra .larg{display:flex;gap:8px;align-items:center}
+.bt{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--borda);background:#1b1829;font-weight:600;transition:background .15s,transform .15s}
+.bt img{width:26px;height:26px}
+.bt:hover{background:var(--item2)}
+.bt:active,.acao:active{transform:scale(.96)}
+.bt.marca{padding:0 14px 0 8px}
+.bt.marca img{width:34px;height:34px;border-radius:8px}
+.fim{margin-left:auto}
+.fim svg{width:24px;height:24px;fill:#8f9bff}
+
+/* janela */
+.janela{background:var(--painel);border:2px solid var(--borda);border-radius:18px;overflow:hidden;margin-block:28px}
+.titulo{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--topo);border-bottom:3px solid var(--ouro)}
+.titulo::before{content:"";width:4px;height:28px;border-radius:2px;background:var(--ouro)}
+.titulo img{width:32px;height:32px}
+.titulo h2{font-size:25px}
+.miolo{padding:18px}
+
+/* inicio */
+.inicio{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;margin-top:clamp(10px,5vh,56px)}
+.cartao{display:grid;place-items:center;align-content:center;gap:4px;padding:26px 18px;border:2px solid var(--borda);border-radius:14px;background:linear-gradient(#48436a,#262238);text-align:center}
+.cartao img{width:min(230px,70%);border-radius:50%;margin-bottom:14px}
+.cartao b{font-size:23px;font-weight:600;line-height:1.2}
+.cartao span{color:var(--suave)}
+.sobre{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:10px 8px}
+.sobre h1{font-size:clamp(34px,5vw,52px)}
+.sobre p{color:var(--suave);max-width:56ch}
+.sobre .bio{color:var(--ouro);font-size:21px;font-weight:600;line-height:1.3}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.acao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:12px;background:var(--item2);font-weight:600;font-size:18px;transition:filter .15s,transform .15s}
+.acao:hover{filter:brightness(1.15)}
+.acao.verde{background:#008a52}
+.acao svg{width:24px;height:24px;fill:#fff}
+
+/* jogos */
+.jogo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center;padding:14px;border:2px solid var(--cor);border-radius:16px;background:rgba(50,46,72,.75)}
+.jogo+.mapas{margin-top:12px}
+.capa{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.jogo h3{font-size:32px}
+.info{display:grid;gap:12px;justify-items:start;padding:4px 6px}
+.info p{color:var(--suave)}
+.selo{padding:5px 12px;border-radius:8px;background:var(--ouro);color:#2a1d00;font-weight:600}
+.dados{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;padding:0;list-style:none}
+.dados li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--topo);line-height:1.2}
+.dados img{width:34px;height:34px;flex:none}
+.mapas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.mapas figure{position:relative;border-radius:12px;overflow:hidden}
+.mapas img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mapas figcaption{position:absolute;inset:auto 0 0;padding:6px 10px;background:rgba(27,24,41,.88);font-weight:600;font-size:15px}
+
+/* redes, como a tela de configuracoes */
+.redes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rede{display:flex;align-items:center;gap:14px;padding:14px;border:2px solid var(--cor);border-radius:14px;background:rgba(50,46,72,.75);transition:background .15s}
+.rede:hover{background:var(--item2)}
+.rede i{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--cor)}
+.rede i svg{width:28px;height:28px;fill:var(--tr,#fff)}
+.rede div{flex:1}
+.rede b{display:block;font-size:19px;font-weight:600;line-height:1.2}
+.rede div span{display:block;color:var(--suave);font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.rede em{flex:none;padding:9px 14px;border-radius:9px;background:#008a52;font-style:normal;font-weight:600}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:14px 18px;margin-bottom:28px;border-radius:14px;background:var(--painel);color:var(--suave);font-size:15px}
+
+@media(max-width:800px){
+ .inicio,.jogo{grid-template-columns:minmax(0,1fr)}
+ .cartao{padding:20px}
+ .cartao img{width:150px;margin-bottom:8px}
+ .mapas{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .mapas figure{grid-column:span 2}.mapas figure:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:640px){
+ .redes{grid-template-columns:minmax(0,1fr)}
+ .barra .nav span,.fim span,.marca span{display:none}
+ .bt,.bt.marca{padding:0 10px}.bt.marca{padding:0 6px}
+ .miolo{padding:12px}
+ .acoes .acao{flex:1 1 100%}
+ .cartao b,.cartao span{display:none}.cartao img{margin:0}
+ .rede{gap:10px;padding:12px 10px}.rede i{width:44px;height:44px}.rede i svg{width:23px;height:23px}.rede b{font-size:17px}.rede div span{font-size:14px}.rede em{padding:8px 10px;font-size:15px}
+ .mapas img{aspect-ratio:1;object-position:50% 0}
+ .dados{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cena"></div>
+
+<nav class="barra" aria-label="Principal"><div class="larg">
+  <a class="bt marca" href="#inicio" aria-label="Início"><img src="img/madness.png" alt=""><span>Madness</span></a>
+  <a class="bt nav" href="#jogos" aria-label="Jogos"><img src="img/ic_controle.png" alt=""><span>Jogos</span></a>
+  <a class="bt nav" href="#redes" aria-label="Redes"><img src="img/ic_megafone.png" alt=""><span>Redes</span></a>
+  <a class="bt fim" href="https://discord.gg/F37EhEJHY2" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
+</div></nav>
+
+<main class="larg">
+  <section class="janela" id="inicio" style="margin-top:clamp(8px,4vh,48px)">
+    <div class="titulo"><img src="img/ic_perfil.png" alt=""><h2>Quem somos</h2></div>
+    <div class="miolo inicio" style="margin-top:0">
+      <div class="cartao"><img src="img/madness.png" alt="Logo da Madness: um gato com um olho em espiral"><b>Madness Productions</b><span>@madnessproductions0</span></div>
+      <div class="sobre">
+        <h1>Madness Productions</h1>
+        <p class="bio">O único estúdio brasileiro e o Craude.</p>
+        <p>Somos um estúdio brasileiro que faz jogos para o Roblox. Hoje cuidamos do Wobble Waiter e do ACS:GO, e quem está no nosso Discord acompanha as novidades, manda ideias e avisa dos bugs.</p>
+        <div class="acoes">
+          <a class="acao verde" href="https://discord.gg/F37EhEJHY2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Entrar no Discord</a>
+          <a class="acao" href="#jogos">Ver os jogos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="janela" id="jogos">
+    <div class="titulo"><img src="img/ic_controle.png" alt=""><h2>Jogos</h2></div>
+    <div class="miolo">
+      <article class="jogo" style="--cor:#f9c553">
+        <img class="capa" src="img/wobble.jpg" alt="Capa do Wobble Waiter: jogadores se equilibram na bandeja de um garçom gigante" width="1280" height="720">
+        <div class="info">
+          <span class="selo">Em breve</span>
+          <h3>Wobble Waiter</h3>
+          <p>Você está na bandeja de um garçom gigante. Ela balança, todo mundo se empurra e só o último em pé vence.</p>
+          <ul class="dados">
+            <li><img src="img/ic_mapa.png" alt="">10 mapas</li>
+            <li><img src="img/ic_trofeu.png" alt="">Ranqueada 1v1, 2v2 e 3v3</li>
+            <li><img src="img/ic_Empurrar.png" alt="">Habilidades</li>
+            <li><img src="img/ic_caixa_ouro.png" alt="">Caixas e trocas</li>
+          </ul>
+        </div>
+      </article>
+      <div class="mapas">
+        <figure><img src="img/mapa_doce.jpg" alt="" loading="lazy"><figcaption>Doces</figcaption></figure>
+        <figure><img src="img/mapa_espaco.jpg" alt="" loading="lazy"><figcaption>Espaço</figcaption></figure>
+        <figure><img src="img/mapa_mar.jpg" alt="" loading="lazy"><figcaption>Mar</figcaption></figure>
+        <figure><img src="img/mapa_neve.jpg" alt="" loading="lazy"><figcaption>Neve</figcaption></figure>
+        <figure><img src="img/mapa_selva.jpg" alt="" loading="lazy"><figcaption>Selva</figcaption></figure>
+      </div>
+      <article class="jogo" style="--cor:#5bb8ee">
+        <img class="capa" src="img/acs.jpg" alt="ACS:GO: prédio de escritórios coberto de neve" width="768" height="432" loading="lazy">
+        <div class="info">
+          <h3>ACS:GO</h3>
+          <p>Jogo de tiro em primeira pessoa. No mapa Office, o confronto é dentro e em volta de um prédio de escritórios na neve.</p>
+          <a class="acao" href="https://www.roblox.com/games/113329930630417/ACS-GO-Office" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg>Ver no Roblox</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="janela" id="redes">
+    <div class="titulo"><img src="img/ic_megafone.png" alt=""><h2>Redes</h2></div>
+    <div class="miolo redes">
+      <a class="rede" style="--cor:#5865f2" href="https://discord.gg/F37EhEJHY2" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></i><div><b>Discord</b><span>discord.gg/F37EhEJHY2</span></div><em>Entrar</em></a>
+      <a class="rede" style="--cor:#e8404a" href="https://www.youtube.com/@MadnessProductions0" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i><div><b>YouTube</b><span>@MadnessProductions0</span></div><em>Abrir</em></a>
+      <a class="rede" style="--cor:#4fe3de;--tr:#14121f" href="https://www.tiktok.com/@madnessproductions0" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i><div><b>TikTok</b><span>@madnessproductions0</span></div><em>Abrir</em></a>
+      <a class="rede" style="--cor:#e8528f" href="https://www.instagram.com/madnessproductions0" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i><div><b>Instagram</b><span>@madnessproductions0</span></div><em>Abrir</em></a>
+      <a class="rede" style="--cor:#dcdae8;--tr:#14121f" href="https://x.com/MadnessProduct0" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></i><div><b>X (Twitter)</b><span>@MadnessProduct0</span></div><em>Abrir</em></a>
+      <a class="rede" style="--cor:#f9c553;--tr:#14121f" href="https://www.roblox.com/communities/320775613" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg></i><div><b>Grupo no Roblox</b><span>Madness Productions</span></div><em>Entrar</em></a>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Madness Productions</span><span>Estúdio independente, sem vínculo com a Roblox Corporation.</span></footer>
+</main>
+</body>
+</html>

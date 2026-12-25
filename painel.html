@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel do timer - Madness Productions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/madness.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ouro:#f9c553;--item:#322e48;--suave:#c9c4dd}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#15102e;color:#fff;font:500 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;padding:24px 16px 60px}
+main{width:min(720px,100%);margin:auto;display:grid;gap:18px}
+h1{font-size:32px;line-height:1.1}h2{font-size:22px}
+p{color:var(--suave)}
+fieldset,.caixa{border:2px solid rgba(255,255,255,.28);border-radius:16px;background:#1f1b30;padding:16px;display:grid;gap:12px}
+legend{padding:0 8px;font-weight:700;font-size:21px}
+label{display:grid;gap:4px;font-weight:600}
+label small{font-weight:500;color:var(--suave);font-size:15px}
+input,textarea{width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:2px solid #57527a;background:var(--item);color:#fff;font:inherit}
+.liga{display:flex;align-items:center;gap:10px}.liga input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ouro)}
+button,.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:#3d3957;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+button:hover,.bt:hover{filter:brightness(1.15)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.verde{background:#008a52}.tira{background:#a92632;justify-self:start}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.linha{display:flex;flex-wrap:wrap;gap:10px}
+ol{padding-left:22px;display:grid;gap:6px;color:var(--suave)}ol b{color:#fff}
+textarea{min-height:230px;font:15px/1.45 Consolas,monospace}
+#aviso{color:var(--ouro);font-weight:600;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Painel do timer</h1>
+  <p>Preencha as datas, copie o código e cole no GitHub. Só quem entra na conta da Madness no GitHub consegue mudar o site.</p>
+
+  <fieldset>
+    <legend>Lançamento</legend>
+    <label>Nome<input id="l-nome" maxlength="60"></label>
+    <label>Data e hora <small>Horário de Brasília. Deixe vazio para mostrar "Data a definir".</small><input id="l-data" type="datetime-local"></label>
+    <label>Texto curto (opcional)<input id="l-texto" maxlength="160"></label>
+    <label class="liga"><input id="aberto" type="checkbox">O jogo já está aberto para todo mundo</label>
+    <p>Marque só quando o jogo estiver público: o site troca "Em breve" por "Já disponível" e mostra o botão de jogar.</p>
+  </fieldset>
+
+  <div id="updates" style="display:grid;gap:18px"></div>
+  <button id="mais" type="button">Adicionar um update</button>
+
+  <section class="caixa">
+    <h2>Colocar no site</h2>
+    <ol>
+      <li>Toque em <b>Copiar código</b>.</li>
+      <li>Toque em <b>Abrir no GitHub</b>, apague tudo o que está lá e cole.</li>
+      <li>Toque em <b>Commit changes</b>. O site muda em alguns minutos.</li>
+    </ol>
+    <textarea id="saida" readonly aria-label="Código do timer"></textarea>
+    <div class="linha">
+      <button class="verde" id="copia" type="button">Copiar código</button>
+      <a class="bt" href="https://github.com/MadnessProductions0/madnessproductions0.github.io/edit/main/timer.json" target="_blank" rel="noopener">Abrir no GitHub</a>
+      <a class="bt" href="./">Ver o site</a>
+    </div>
+    <p id="aviso" role="status"></p>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+/* o Brasil usa -03:00 o ano todo */
+const praIso = v => v ? v.slice(0, 16) + ':00-03:00' : '';
+const praCampo = iso => { const t = Date.parse(iso || ''); return isNaN(t) ? '' : new Date(t - 3 * 36e5).toISOString().slice(0, 16); };
+function campo(rotulo, tipo, valor, max) {
+  const l = document.createElement('label'), i = document.createElement('input');
+  l.textContent = rotulo; i.type = tipo; i.value = valor; if (max) i.maxLength = max; l.append(i); return [l, i];
+}
+let ups = [];
+function novo(u = {}) {
+  const f = document.createElement('fieldset'), g = document.createElement('legend'), t = document.createElement('button');
+  g.textContent = 'Update';
+  const [a, nome] = campo('Nome', 'text', u.nome || '', 60), [b, data] = campo('Data e hora (horário de Brasília)', 'datetime-local', praCampo(u.data)), [c, texto] = campo('Texto curto (opcional)', 'text', u.texto || '', 160);
+  t.type = 'button'; t.className = 'tira'; t.textContent = 'Tirar este update';
+  const item = { nome, data, texto };
+  t.onclick = () => { ups = ups.filter(x => x !== item); f.remove(); gera(); };
+  f.append(g, a, b, c, t); $('#updates').append(f); ups.push(item);
+}
+let falhou = false;
+function gera() {
+  /* data pela metade chega vazia: melhor avisar do que publicar "Data a definir" sem querer */
+  const meia = [$('#l-data'), ...ups.map(u => u.data)].some(i => i.validity.badInput);
+  $('#copia').disabled = meia || falhou;
+  $('#aviso').textContent = falhou ? 'Não consegui ler as datas que já estão no site. Recarregue a página antes de copiar, senão elas seriam apagadas.' : meia ? 'Falta completar uma data: preencha o dia e a hora.' : '';
+  $('#saida').value = JSON.stringify({
+    aberto: $('#aberto').checked,
+    lancamento: { nome: $('#l-nome').value.trim() || 'Lançamento do Wobble Waiter', data: praIso($('#l-data').value), texto: $('#l-texto').value.trim() },
+    updates: ups.filter(u => u.nome.value.trim() || u.data.value).map(u => ({ nome: u.nome.value.trim() || 'Update', data: praIso(u.data.value), texto: u.texto.value.trim() }))
+  }, null, 2) + '\n';
+}
+document.addEventListener('input', e => { if (e.target.id !== 'saida') gera(); });
+$('#mais').onclick = () => { novo(); gera(); ups.at(-1).nome.focus(); };
+$('#copia').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#saida').value); $('#aviso').textContent = 'Copiado! Agora abra o GitHub e cole.'; }
+  catch { $('#saida').select(); $('#aviso').textContent = 'Não deu para copiar sozinho. O código está selecionado: use Ctrl+C.'; }
+};
+fetch('timer.json?' + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => { falhou = true; return {}; }).then(j => {
+  const l = j.lancamento || {};
+  $('#aberto').checked = j.aberto === true;
+  $('#l-nome').value = l.nome || 'Lançamento do Wobble Waiter'; $('#l-data').value = praCampo(l.data); $('#l-texto').value = l.texto || '';
+  (Array.isArray(j.updates) ? j.updates : []).forEach(novo); gera();
+});
+</script>
+</body>
+</html>

@@ -76,9 +76,6 @@ h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance}
 .dados li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--topo);line-height:1.2}
 .dados img{width:34px;height:34px;flex:none}
 .mapas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
-.mapas figure{position:relative;border-radius:12px;overflow:hidden}
-.mapas img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.mapas figcaption{position:absolute;inset:auto 0 0;padding:6px 10px;background:rgba(27,24,41,.88);font-weight:600;font-size:15px}
 
 /* redes, como a tela de configuracoes */
 .redes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -96,8 +93,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
  .inicio,.jogo{grid-template-columns:minmax(0,1fr)}
  .cartao{padding:20px}
  .cartao img{width:150px;margin-bottom:8px}
- .mapas{grid-template-columns:repeat(6,minmax(0,1fr))}
- .mapas figure{grid-column:span 2}.mapas figure:nth-child(n+4){grid-column:span 3}
 }
 @media(max-width:640px){
  .redes{grid-template-columns:minmax(0,1fr)}
@@ -107,10 +102,127 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
  .acoes .acao{flex:1 1 100%}
  .cartao b,.cartao span{display:none}.cartao img{margin:0}
  .rede{gap:10px;padding:12px 10px}.rede i{width:44px;height:44px}.rede i svg{width:23px;height:23px}.rede b{font-size:17px}.rede div span{font-size:14px}.rede em{padding:8px 10px;font-size:15px}
- .mapas img{aspect-ratio:1;object-position:50% 0}
  .dados{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- novidades de 25/12/2026 ---------- */
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,.painel-aba:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+html{scrollbar-gutter:stable}
+[hidden]{display:none!important}
+.cena{inset:-24px;transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-14px));transition:transform .5s ease-out}
+.ic{flex:none;display:block;width:48px;height:48px;background:url(img/icones.png) calc(var(--x)*100%/7) calc(var(--y)*100%/7)/800% 800%}
+.foto{display:block;width:100%;aspect-ratio:16/9;background:url(img/mapas.jpg) calc(var(--x)*100%) calc(var(--y)*25%)/200% 500%}
+.barra .larg{flex-wrap:nowrap}
+.bt .ic{width:28px;height:28px}
+.vivo{display:inline-flex;align-items:center;gap:8px;color:var(--suave);font-size:16px}
+.vivo::before{content:"";width:10px;height:10px;border-radius:50%;background:#3ddc84}
+
+/* faixa do timer, embaixo da barra */
+.faixa{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:10px 16px;border:2px solid var(--ouro);border-radius:14px;background:var(--painel);text-align:left;transition:background .15s,transform .15s}
+.faixa:hover{background:var(--item)}
+.faixa:active{transform:scale(.99)}
+.faixa .ic{width:40px;height:40px}
+.faixa b{flex:1;font-weight:600;font-size:18px;line-height:1.2}
+.faixa strong{font-weight:700;font-size:20px;color:var(--ouro);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* cartao do Wobble Waiter */
+.jogo.abre{cursor:pointer;transition:background .15s}
+.jogo.abre:hover{background:rgba(61,57,87,.85)}
+.capa-bt{display:block;width:100%;padding:0;border-radius:10px;perspective:900px}
+.capa-bt .capa{transition:transform .35s ease-out;transform:rotateX(calc(var(--ry,0)*1deg)) rotateY(calc(var(--rx,0)*1deg))}
+.mapas button{position:relative;display:block;width:100%;padding:0;border-radius:12px;overflow:hidden;text-align:left}
+.mapas .foto{transition:transform .3s}
+.mapas button:hover .foto{transform:scale(1.07)}
+.mapas button>b{position:absolute;inset:auto 0 0;padding:6px 10px;background:rgba(27,24,41,.88);font-weight:600;font-size:15px;line-height:1.25}
+
+/* janelas que abrem por cima */
+dialog{margin:auto;padding:0;border:2px solid var(--borda);border-radius:18px;background:#1f1b30;color:var(--tinta);width:min(920px,100vw - 24px);max-width:none;max-height:min(860px,100dvh - 24px);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog:not([open]){display:none}
+dialog::backdrop{background:rgba(8,5,22,.76)}
+dialog[open]{animation:abre .22s ease-out}
+@keyframes abre{from{opacity:0;transform:translateY(16px) scale(.98)}}
+body.travado{overflow:hidden}
+dialog .titulo{flex:none}
+dialog .titulo h2{flex:1}
+.fecha{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#d8323f}
+.fecha svg{width:20px;height:20px;stroke:#fff;stroke-width:3.4;stroke-linecap:round}
+.fecha:hover{filter:brightness(1.12)}
+.abas{flex:none;display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:var(--topo);scrollbar-width:thin}
+.abas button{flex:none;min-height:44px;padding:0 16px;border-radius:10px;background:var(--item);font-weight:600}
+.abas button:hover{background:var(--item2)}
+.abas button[aria-selected=true]{background:var(--ouro);color:#2a1d00}
+.corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px}
+.corpo h3{margin:24px 0 10px;font-size:21px}
+.fala{max-width:62ch;margin-bottom:16px;font-size:18px}
+.nota{margin-top:14px;color:var(--suave)}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.lista li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--item)}
+.lista b{display:block;font-weight:600;font-size:18px;line-height:1.2}
+.lista span{color:var(--suave);font-size:16px;line-height:1.35;display:block}
+.fichas{display:flex;flex-wrap:wrap;gap:6px}
+.fichas span{padding:4px 11px;border-radius:8px;background:var(--item);font-size:15px}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fotos figure{border-radius:12px;overflow:hidden;background:var(--item);scroll-margin:10px}
+.fotos figure.alvo{outline:3px solid var(--ouro)}
+.fotos figcaption{padding:10px 12px 12px;color:var(--suave);font-size:16px;line-height:1.35}
+.fotos b{display:block;color:#fff;font-weight:600;font-size:18px}
+.elos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0;list-style:none}
+.elos li{display:grid;justify-items:center;align-content:start;gap:8px;padding:12px 8px;border-radius:12px;background:var(--item);text-align:center}
+.elos .ic{width:76px;height:76px}
+.elos b{font-weight:600;font-size:16px;line-height:1.2}
+.rodape{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;background:var(--topo)}
+.rodape p{flex:1 1 260px;color:var(--suave);font-size:16px;line-height:1.35}
+
+/* timer */
+#timer{width:min(560px,100vw - 24px)}
+.conta{padding:18px;border-radius:14px;background:var(--item);text-align:center}
+.conta+.conta{margin-top:12px}
+.conta h3{margin:0;font-size:24px}
+.conta p{color:var(--suave);margin-top:6px}
+.conta .quando{color:var(--ouro);font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.nums div{padding:10px 4px;border-radius:10px;background:var(--topo)}
+.nums b{display:block;font-size:clamp(28px,8vw,42px);line-height:1.05;font-variant-numeric:tabular-nums}
+.nums span{font-size:15px;color:var(--suave)}
+
+/* a madness */
+.madness{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+.madness p{color:var(--suave);max-width:52ch}
+.madness p+p{margin-top:10px}
+.donos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;list-style:none}
+.donos li{display:grid;justify-items:center;gap:2px;padding:18px 8px 14px;border:2px solid var(--cor);border-radius:14px;background:rgba(50,46,72,.75);text-align:center}
+.donos i{width:104px;height:104px;margin-bottom:8px;border:3px solid var(--cor);border-radius:50%;background:#48436a url(img/donos.png) calc(var(--n)*50%) 0/300% 100%}
+.donos b{font-size:21px;font-weight:600;line-height:1.2}
+.donos span{color:var(--suave);font-size:16px}
+
+/* entrada das janelas ao rolar (so com o script ligado) */
+.anima .janela{opacity:0;transform:translateY(28px);transition:opacity .5s ease-out,transform .5s ease-out}
+.anima .janela.visto{opacity:1;transform:none}
+
+@media(max-width:800px){
+ .mapas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .madness{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ .lista{grid-template-columns:minmax(0,1fr)}
+ .elos{grid-template-columns:1fr 1fr}.elos li:last-child:nth-child(odd){grid-column:span 2}
+ .corpo{padding:14px 12px}
+ .fotos{gap:10px}.fotos figcaption{padding:8px 10px 10px;font-size:15px}.fotos b{font-size:16px}
+ .titulo h2{font-size:22px}
+ .faixa{gap:10px;padding:10px 12px}.faixa b{font-size:16px}.faixa strong{font-size:17px}
+ .donos i{width:76px;height:76px}.donos b{font-size:18px}
+ .rodape .acao{flex:1 1 100%}.rodape p{flex-basis:100%}
+}
+@media(max-height:480px){
+ dialog{max-height:calc(100dvh - 8px)}
+ dialog .titulo{padding:4px 12px}.fecha{height:38px}
+ .abas{padding:6px 12px}.abas button{min-height:38px}
+ .rodape{padding:6px 12px;flex-wrap:nowrap}.rodape p{display:none}.rodape .acao{flex:1 1 auto;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){*,dialog[open]{animation:none!important}.cena,.capa-bt .capa{transform:none!important}.anima .janela{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -120,11 +232,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
   <a class="bt marca" href="#inicio" aria-label="Início"><img src="img/madness.png" alt=""><span>Madness</span></a>
   <a class="bt nav" href="#jogos" aria-label="Jogos"><img src="img/ic_controle.png" alt=""><span>Jogos</span></a>
   <a class="bt nav" href="#redes" aria-label="Redes"><img src="img/ic_megafone.png" alt=""><span>Redes</span></a>
+  <button class="bt nav" type="button" data-abre="timer" aria-label="Timer"><i class="ic" style="--x:0;--y:5"></i><span>Timer</span></button>
   <a class="bt fim" href="https://discord.gg/F37EhEJHY2" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
 </div></nav>
 
 <main class="larg">
-  <section class="janela" id="inicio" style="margin-top:clamp(8px,4vh,48px)">
+  <button class="faixa" id="faixa" type="button" data-abre="timer"><i class="ic" style="--x:7;--y:7"></i><b>Lançamento do Wobble Waiter</b><strong>Data a definir</strong></button>
+
+  <section class="janela" id="inicio" style="margin-top:14px">
     <div class="titulo"><img src="img/ic_perfil.png" alt=""><h2>Quem somos</h2></div>
     <div class="miolo inicio" style="margin-top:0">
       <div class="cartao"><img src="img/madness.png" alt="Logo da Madness: um gato com um olho em espiral"><b>Madness Productions</b><span>@madnessproductions0</span></div>
@@ -136,6 +251,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
           <a class="acao verde" href="https://discord.gg/F37EhEJHY2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Entrar no Discord</a>
           <a class="acao" href="#jogos">Ver os jogos</a>
         </div>
+        <p class="vivo" id="vivo" hidden></p>
       </div>
     </div>
   </section>
@@ -143,10 +259,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
   <section class="janela" id="jogos">
     <div class="titulo"><img src="img/ic_controle.png" alt=""><h2>Jogos</h2></div>
     <div class="miolo">
-      <article class="jogo" style="--cor:#f9c553">
-        <img class="capa" src="img/wobble.jpg" alt="Capa do Wobble Waiter: jogadores se equilibram na bandeja de um garçom gigante" width="1280" height="720">
+      <article class="jogo abre" id="cartao-wobble" style="--cor:#f9c553">
+        <button class="capa-bt" type="button" data-abre="sobre" aria-label="Abrir tudo sobre o Wobble Waiter"><img class="capa" src="img/wobble.jpg" alt="Capa do Wobble Waiter: jogadores se equilibram na bandeja de um garçom gigante" width="1280" height="720"></button>
         <div class="info">
-          <span class="selo">Em breve</span>
+          <span class="selo" data-selo>Em breve</span>
           <h3>Wobble Waiter</h3>
           <p>Você está na bandeja de um garçom gigante. Ela balança, todo mundo se empurra e só o último em pé vence.</p>
           <ul class="dados">
@@ -155,14 +271,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
             <li><img src="img/ic_Empurrar.png" alt="">Habilidades</li>
             <li><img src="img/ic_caixa_ouro.png" alt="">Caixas e trocas</li>
           </ul>
+          <button class="acao verde" type="button" data-abre="sobre">Ver tudo sobre o jogo</button>
         </div>
       </article>
       <div class="mapas">
-        <figure><img src="img/mapa_doce.jpg" alt="" loading="lazy"><figcaption>Doces</figcaption></figure>
-        <figure><img src="img/mapa_espaco.jpg" alt="" loading="lazy"><figcaption>Espaço</figcaption></figure>
-        <figure><img src="img/mapa_mar.jpg" alt="" loading="lazy"><figcaption>Mar</figcaption></figure>
-        <figure><img src="img/mapa_neve.jpg" alt="" loading="lazy"><figcaption>Neve</figcaption></figure>
-        <figure><img src="img/mapa_selva.jpg" alt="" loading="lazy"><figcaption>Selva</figcaption></figure>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="0"><span class="foto" style="--x:0;--y:0"></span><b>Garçom</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="1"><span class="foto" style="--x:1;--y:0"></span><b>Inferno</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="2"><span class="foto" style="--x:0;--y:1"></span><b>Céu</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="3"><span class="foto" style="--x:1;--y:1"></span><b>Maluco</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="4"><span class="foto" style="--x:0;--y:2"></span><b>Sakura</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="5"><span class="foto" style="--x:1;--y:2"></span><b>Mar Profundo</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="6"><span class="foto" style="--x:0;--y:3"></span><b>Espaço</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="7"><span class="foto" style="--x:1;--y:3"></span><b>Polo Norte</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="8"><span class="foto" style="--x:0;--y:4"></span><b>Terra dos Doces</b></button>
+        <button type="button" data-abre="sobre" data-aba="mapas" data-mapa="9"><span class="foto" style="--x:1;--y:4"></span><b>Templo da Selva</b></button>
       </div>
       <article class="jogo" style="--cor:#5bb8ee">
         <img class="capa" src="img/acs.jpg" alt="ACS:GO: prédio de escritórios coberto de neve" width="768" height="432" loading="lazy">
@@ -187,7 +309,184 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
     </div>
   </section>
 
+  <section class="janela" id="madness">
+    <div class="titulo"><img src="img/ic_perfil.png" alt=""><h2>A Madness</h2></div>
+    <div class="miolo madness">
+      <div>
+        <p>A Madness Productions é um estúdio independente do Brasil que cria jogos para o Roblox, feitos para jogar com os amigos.</p>
+        <p>O estúdio é de três donos, e a comunidade participa com ideias pelo Discord.</p>
+      </div>
+      <ol class="donos">
+        <li style="--cor:#dcdae8"><i style="--n:0" aria-hidden="true"></i><b>Silver</b><span>Dono</span></li>
+        <li style="--cor:#f9c553"><i style="--n:1" aria-hidden="true"></i><b>Sub1f</b><span>Dono</span></li>
+        <li style="--cor:#5bb8ee"><i style="--n:2" aria-hidden="true"></i><b>23ph</b><span>Dono</span></li>
+      </ol>
+    </div>
+  </section>
+
   <footer><span>© 2026 Madness Productions</span><span>Estúdio independente, sem vínculo com a Roblox Corporation.</span></footer>
 </main>
+
+<noscript><p class="larg" style="padding-bottom:24px">Ligue o JavaScript do navegador para ver o timer e tudo sobre o jogo, ou entre no nosso Discord: discord.gg/F37EhEJHY2</p></noscript>
+<dialog id="sobre" aria-labelledby="sobre-t">
+  <div class="titulo"><img src="img/ic_trofeu.png" alt=""><h2 id="sobre-t">Wobble Waiter</h2><button class="fecha" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+  <div class="abas" role="tablist" aria-label="Sobre o jogo"><button type="button" role="tab" id="aba-jogar" aria-controls="p-jogar" aria-selected="true">Como jogar</button><button type="button" role="tab" id="aba-mapas" aria-controls="p-mapas" aria-selected="false" tabindex=-1>Mapas</button><button type="button" role="tab" id="aba-modos" aria-controls="p-modos" aria-selected="false" tabindex=-1>Modos</button><button type="button" role="tab" id="aba-habilidades" aria-controls="p-habilidades" aria-selected="false" tabindex=-1>Habilidades</button><button type="button" role="tab" id="aba-ranqueada" aria-controls="p-ranqueada" aria-selected="false" tabindex=-1>Ranqueada</button><button type="button" role="tab" id="aba-itens" aria-controls="p-itens" aria-selected="false" tabindex=-1>Itens e prêmios</button></div>
+  <div class="corpo"><div role="tabpanel" class="painel-aba" id="p-jogar" aria-labelledby="aba-jogar" tabindex="0"><p class="fala">Um garçom gigante e com sono segura uma bandeja, e você está em cima dela. Empurre os outros, não caia e seja o último em pé.</p><ul class="lista "><li><i class="ic" style="--x:6;--y:6"></i><div><b>Vote no lobby</b><span>No lobby, fique em cima de uma das 3 opções. Cada uma junta um mapa e um modo.</span></div></li><li><i class="ic" style="--x:5;--y:0"></i><div><b>Empurre</b><span>O empurrão recarrega em 2,5 segundos. Mire em quem está perto da borda.</span></div></li><li><i class="ic" style="--x:7;--y:6"></i><div><b>Fique firme</b><span>Firme os pés na hora certa para aguentar empurrões e ondas de choque.</span></div></li><li><i class="ic" style="--x:3;--y:5"></i><div><b>Cuidado com o garçom</b><span>A cada 15 a 30 segundos ele apronta uma: são 30 eventos diferentes.</span></div></li><li><i class="ic" style="--x:2;--y:5"></i><div><b>Duelo final</b><span>Sobraram dois? Cada um vai para um lado da bandeja e os eventos não param até um cair.</span></div></li><li><i class="ic" style="--x:4;--y:5"></i><div><b>Ganhe troféu e moedas</b><span>Jogar já dá moedas, e vencer ou derrubar gente dá mais. Use para comprar e melhorar habilidades.</span></div></li></ul><h3>Os 30 eventos do garçom</h3><p class="fichas"><span>Espirro</span><span>Chuva de Comida</span><span>Tontura</span><span>Sopa</span><span>Soneca</span><span>Soluços</span><span>Sopro</span><span>Giro</span><span>Mata-Moscas</span><span>Gorjeta</span><span>Pimenta</span><span>Almôndegas</span><span>Mel</span><span>Cubos de Gelo</span><span>Caça do Garfo</span><span>Bolhas</span><span>Pipoca</span><span>Ketchup</span><span>Onda de Choque</span><span>Virada de Panqueca</span><span>Chuva de Molho Picante</span><span>Redemoinho de Guardanapos</span><span>Grande Gole</span><span>Rolo de Massa</span><span>Palito de Pão</span><span>Apagão</span><span>Chamada Telefônica</span><span>Almofadas de Geleia</span><span>Prato Quente</span><span>Pedido Trocado</span></p><h3>Bom saber</h3><ul class="lista "><li><i class="ic" style="--x:0;--y:7"></i><div><b>De 2 a 12 jogadores</b><span>Cada rodada dura de 3 a 5 minutos, conforme a quantidade de gente.</span></div></li><li><i class="ic" style="--x:1;--y:7"></i><div><b>Servidor privado</b><span>Escolha o mapa e o modo e jogue com amigos ou com robôs. Ali não valem troféus nem moedas.</span></div></li></ul></div><div role="tabpanel" class="painel-aba" id="p-mapas" aria-labelledby="aba-mapas" tabindex="0" hidden><p class="fala">São 10 mapas, e em cada um a bandeja se comporta de um jeito.</p><div class="fotos"><figure id="mapa-0"><span class="foto" style="--x:0;--y:0"></span><figcaption><b>Garçom</b>O clássico garçom sonolento.</figcaption></figure><figure id="mapa-1"><span class="foto" style="--x:1;--y:0"></span><figcaption><b>Inferno</b>Bandeja longa que só inclina para frente e para trás.</figcaption></figure><figure id="mapa-2"><span class="foto" style="--x:0;--y:1"></span><figcaption><b>Céu</b>Bandeja menor, que repousa sobre uma nuvem.</figcaption></figure><figure id="mapa-3"><span class="foto" style="--x:1;--y:1"></span><figcaption><b>Maluco</b>A bandeja nunca para de girar.</figcaption></figure><figure id="mapa-4"><span class="foto" style="--x:0;--y:2"></span><figcaption><b>Sakura</b>Bandeja quadrada, com brisas de pétalas que a inclinam.</figcaption></figure><figure id="mapa-5"><span class="foto" style="--x:1;--y:2"></span><figcaption><b>Mar Profundo</b>As ondas agitam a bandeja o tempo todo.</figcaption></figure><figure id="mapa-6"><span class="foto" style="--x:0;--y:3"></span><figcaption><b>Espaço</b>Gravidade baixa: cada golpe joga mais longe.</figcaption></figure><figure id="mapa-7"><span class="foto" style="--x:1;--y:3"></span><figcaption><b>Polo Norte</b>Bandeja longa que só inclina para os lados.</figcaption></figure><figure id="mapa-8"><span class="foto" style="--x:0;--y:4"></span><figcaption><b>Terra dos Doces</b>Bandeja menor, onde cada passo pesa muito.</figcaption></figure><figure id="mapa-9"><span class="foto" style="--x:1;--y:4"></span><figcaption><b>Templo da Selva</b>Bandeja de pedra estável, mas os eventos nunca param.</figcaption></figure></div></div><div role="tabpanel" class="painel-aba" id="p-modos" aria-labelledby="aba-modos" tabindex="0" hidden><p class="fala">São 10 modos. Na votação do lobby, cada opção junta um mapa e um modo.</p><ul class="lista "><li><i class="ic" style="--x:0;--y:0"></i><div><b>Casual</b><span>O último de pé vence.</span></div></li><li><i class="ic" style="--x:1;--y:0"></i><div><b>4 Equipes</b><span>A última equipe em pé vence. A partir de 6 jogadores.</span></div></li><li><i class="ic" style="--x:2;--y:0"></i><div><b>2 Equipes</b><span>A última equipe em pé vence. A partir de 4 jogadores.</span></div></li><li><i class="ic" style="--x:3;--y:0"></i><div><b>Sem Habilidades</b><span>Só empurrar e se firmar.</span></div></li><li><i class="ic" style="--x:4;--y:0"></i><div><b>Escorregadio</b><span>A bandeja fica coberta de gelo.</span></div></li><li><i class="ic" style="--x:5;--y:0"></i><div><b>Super Empurrão</b><span>Os empurrões fazem as pessoas voarem.</span></div></li><li><i class="ic" style="--x:6;--y:0"></i><div><b>Sem Parar</b><span>Um evento atrás do outro.</span></div></li><li><i class="ic" style="--x:7;--y:0"></i><div><b>Surto de Poder</b><span>As habilidades recarregam 3x mais rápido.</span></div></li><li><i class="ic" style="--x:0;--y:1"></i><div><b>Luzes Apagadas</b><span>Está escuro: você só vê o que está perto.</span></div></li><li><i class="ic" style="--x:1;--y:1"></i><div><b>Batata Quente</b><span>Empurre alguém para passar a bomba. A partir de 3 jogadores.</span></div></li></ul></div><div role="tabpanel" class="painel-aba" id="p-habilidades" aria-labelledby="aba-habilidades" tabindex="0" hidden><p class="fala">São 20 habilidades. Você equipa uma por vez, e dá para melhorar cada uma com moedas.</p><ul class="lista "><li><i class="ic" style="--x:2;--y:1"></i><div><b>Corrida Rápida</b><span>Um impulso rápido para a frente. Você já começa com ela.</span></div></li><li><i class="ic" style="--x:3;--y:1"></i><div><b>Pés de Sucção</b><span>Você mal escorrega na bandeja por 4 segundos.</span></div></li><li><i class="ic" style="--x:4;--y:1"></i><div><b>Escudo</b><span>Ninguém consegue te empurrar por 3 segundos.</span></div></li><li><i class="ic" style="--x:5;--y:1"></i><div><b>Trocar de Lugar</b><span>Troca de lugar com o jogador na sua mira.</span></div></li><li><i class="ic" style="--x:6;--y:1"></i><div><b>Pisada</b><span>Pisa com força e faz todos em volta voarem.</span></div></li><li><i class="ic" style="--x:7;--y:1"></i><div><b>Ímã</b><span>Puxa até você o jogador na sua mira.</span></div></li><li><i class="ic" style="--x:0;--y:2"></i><div><b>Congelar</b><span>Congela por 2 segundos o jogador na sua mira.</span></div></li><li><i class="ic" style="--x:1;--y:2"></i><div><b>Peso Pesado</b><span>Você vira pedra por 5 segundos, 3x mais pesado.</span></div></li><li><i class="ic" style="--x:2;--y:2"></i><div><b>Ceifador</b><span>Passiva: cada eliminação dá +15% de empurrão, até +75%.</span></div></li><li><i class="ic" style="--x:3;--y:2"></i><div><b>Casca de Banana</b><span>Solta uma casca. Quem pisar escorrega.</span></div></li><li><i class="ic" style="--x:4;--y:2"></i><div><b>Bola de Fogo</b><span>Explode e joga os jogadores para longe.</span></div></li><li><i class="ic" style="--x:5;--y:2"></i><div><b>Âncora</b><span>Quem ela acertar é arrastado até você.</span></div></li><li><i class="ic" style="--x:6;--y:2"></i><div><b>Luva de Boxe</b><span>Um soco de longe, com luva de mola.</span></div></li><li><i class="ic" style="--x:7;--y:2"></i><div><b>Esmagamento de Bandeja</b><span>Martelada que inclina a bandeja para onde você mira.</span></div></li><li><i class="ic" style="--x:0;--y:3"></i><div><b>Tornado</b><span>Gira pela bandeja e arremessa quem ele tocar.</span></div></li><li><i class="ic" style="--x:1;--y:3"></i><div><b>Voltar no Tempo</b><span>Volta para onde você estava há 3 segundos, até durante a queda.</span></div></li><li><i class="ic" style="--x:2;--y:3"></i><div><b>Redemoinho</b><span>Arrasta os jogadores para o centro por 3 segundos.</span></div></li><li><i class="ic" style="--x:3;--y:3"></i><div><b>Botas Pesadas</b><span>Passiva: empurrões e comida te movem 22% menos.</span></div></li><li><i class="ic" style="--x:4;--y:3"></i><div><b>Vingança</b><span>Passiva: levou um empurrão? O seu próximo sai 45% mais forte.</span></div></li><li><i class="ic" style="--x:5;--y:3"></i><div><b>Segunda Chance</b><span>Passiva: uma vez por rodada, um balão te salva da queda.</span></div></li></ul></div><div role="tabpanel" class="painel-aba" id="p-ranqueada" aria-labelledby="aba-ranqueada" tabindex="0" hidden><p class="fala">Partidas 1v1, 2v2 e 3v3 em um coliseu só para isso, em melhor de 3 rodadas. Vencer dá pontos para subir de patente, e perder tira pontos.</p><ol class="elos"><li><i class="ic" style="--x:6;--y:3"></i><b>Colher de Pau</b></li><li><i class="ic" style="--x:7;--y:3"></i><b>Garfo de Bronze</b></li><li><i class="ic" style="--x:0;--y:4"></i><b>Facas de Prata</b></li><li><i class="ic" style="--x:1;--y:4"></i><b>Espátula Dourada</b></li><li><i class="ic" style="--x:2;--y:4"></i><b>Prato de Platina</b></li><li><i class="ic" style="--x:3;--y:4"></i><b>Cloche de Esmeralda</b></li><li><i class="ic" style="--x:4;--y:4"></i><b>Chef de Diamante</b></li><li><i class="ic" style="--x:5;--y:4"></i><b>Cutelo de Rubi</b></li><li><i class="ic" style="--x:6;--y:4"></i><b>Chama de Obsidiana</b></li><li><i class="ic" style="--x:7;--y:4"></i><b>Lenda Wobble</b></li></ol><p class="nota">Cada patente tem os níveis I, II e III, e cada temporada dura 3 meses.</p></div><div role="tabpanel" class="painel-aba" id="p-itens" aria-labelledby="aba-itens" tabindex="0" hidden><p class="fala">Os itens são só visual e som: nenhum dá vantagem na partida.</p><ul class="lista "><li><i class="ic" style="--x:5;--y:6"></i><div><b>Caixas</b><span>Madeira, Prata, Neon, Dourada e Cósmica, abertas com Tickets. As raridades vão de Comum a Secreto.</span></div></li><li><i class="ic" style="--x:3;--y:7"></i><div><b>Auras e efeitos</b><span>Para usar em você, ao derrubar alguém e até ao cair.</span></div></li><li><i class="ic" style="--x:2;--y:7"></i><div><b>50 emotes</b><span>Danças, acrobacias e brincadeiras com objetos.</span></div></li><li><i class="ic" style="--x:5;--y:7"></i><div><b>Skins de vitória</b><span>Você aparece com ela quando ganha a rodada.</span></div></li><li><i class="ic" style="--x:4;--y:7"></i><div><b>Roupas, acessórios, títulos e sons</b><span>Capas, chapéus, títulos para o seu nome e sons de eliminação.</span></div></li><li><i class="ic" style="--x:5;--y:5"></i><div><b>Trocas</b><span>Troque itens com outros jogadores. O Trade World é um lugar feito só para isso.</span></div></li><li><i class="ic" style="--x:6;--y:5"></i><div><b>Moon Lounge</b><span>Descanse na lua: a cada 5 minutos parado cai um presente.</span></div></li><li><i class="ic" style="--x:0;--y:6"></i><div><b>Missões do dia</b><span>Três missões novas por dia, que pagam Tickets.</span></div></li><li><i class="ic" style="--x:7;--y:5"></i><div><b>Roleta e prêmio diário</b><span>Entre todo dia: a sequência de 7 dias termina em uma caixa.</span></div></li></ul></div></div>
+  <div class="rodape">
+    <p data-estado>O jogo ainda está fechado. A data do lançamento sai primeiro no Discord. Para PC, celular e console.</p>
+    <a class="acao verde" data-jogar hidden href="https://www.roblox.com/games/106812754664366" target="_blank" rel="noopener">Jogar no Roblox</a>
+    <a class="acao" href="https://discord.gg/F37EhEJHY2" target="_blank" rel="noopener">Entrar no Discord</a>
+  </div>
+</dialog>
+
+<dialog id="timer" aria-labelledby="timer-t">
+  <div class="titulo"><img src="img/ic_megafone.png" alt=""><h2 id="timer-t">Próximas novidades</h2><button class="fecha" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+  <div class="corpo" id="contas"></div>
+  <div class="rodape">
+    <p>As datas saem primeiro no Discord.</p>
+    <a class="acao verde" data-jogar hidden href="https://www.roblox.com/games/106812754664366" target="_blank" rel="noopener">Jogar no Roblox</a>
+    <a class="acao" href="https://discord.gg/F37EhEJHY2" target="_blank" rel="noopener">Entrar no Discord</a>
+  </div>
+</dialog>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sobre = $('#sobre'), timer = $('#timer');
+
+/* ---- janelas ---- */
+function abre(d) {
+  if (d.open) return;
+  $$('dialog[open]').forEach(fecha);
+  if (d.showModal) d.showModal(); else { d.setAttribute('open', ''); d.style.cssText = 'position:fixed;inset:12px;z-index:9'; }
+  document.body.classList.add('travado');
+}
+const fecha = d => { if (d.close) d.close(); else { d.removeAttribute('open'); d.dispatchEvent(new Event('close')); } };
+$$('dialog').forEach(d => {
+  d.addEventListener('close', () => {
+    if (!$('dialog[open]')) document.body.classList.remove('travado');
+    /* o botao voltar tambem fecha: a janela aberta por clique ocupa uma pagina do historico */
+    if (d === sobre && location.hash === '#wobble-waiter') { if (history.state && history.state.sobre) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
+  });
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-fecha]')) fecha(d); });
+});
+
+/* ---- abas do sobre ---- */
+const abas = $$('[role=tab]');
+function aba(id, foco) {
+  abas.forEach(b => {
+    const sim = b.id === 'aba-' + id;
+    b.setAttribute('aria-selected', sim);
+    b.tabIndex = sim ? 0 : -1;
+    $('#' + b.getAttribute('aria-controls')).hidden = !sim;
+    if (sim) { b.scrollIntoView({ block: 'nearest', inline: 'center' }); if (foco) b.focus(); }
+  });
+  $('.corpo', sobre).scrollTop = 0;
+}
+abas.forEach((b, i) => {
+  b.addEventListener('click', () => aba(b.id.slice(4)));
+  b.addEventListener('keydown', e => {
+    const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (p) { e.preventDefault(); aba(abas[(i + p + abas.length) % abas.length].id.slice(4), true); }
+  });
+});
+function abreSobre(qual, mapa) {
+  abre(sobre);
+  aba(qual || 'jogar');
+  $$('.fotos .alvo').forEach(f => f.classList.remove('alvo'));
+  if (mapa) { const f = $('#mapa-' + mapa); f.classList.add('alvo'); f.scrollIntoView({ block: 'center' }); }
+  if (location.hash !== '#wobble-waiter') history.pushState({ sobre: 1 }, '', '#wobble-waiter');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-abre]');
+  if (b) return b.dataset.abre === 'timer' ? abre(timer) : abreSobre(b.dataset.aba, b.dataset.mapa);
+  if (e.target.closest('#cartao-wobble')) abreSobre();
+});
+if (location.hash === '#wobble-waiter') abreSobre();
+addEventListener('popstate', () => { if (location.hash === '#wobble-waiter') { if (!sobre.open) abreSobre(); } else if (sobre.open) fecha(sobre); });
+
+/* ---- timer: as datas ficam no arquivo timer.json (veja painel.html) ---- */
+const DIA = 864e5, el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+const dois = n => String(n).padStart(2, '0');
+const partes = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]; };
+let itens = [{ nome: 'Lançamento do Wobble Waiter', texto: '', fim: null, lanca: true }], aberto = false, desenho = '';
+const estado = i => i.fim === null ? 'sem' : i.fim > Date.now() ? 'corre' : 'foi';
+const visiveis = () => itens.filter(i => !(i.lanca && aberto) && !(!i.lanca && estado(i) === 'foi' && Date.now() - i.fim > DIA));
+function desenha() {
+  const v = visiveis(), assinatura = JSON.stringify(v.map(i => [i.nome, i.texto, i.fim, estado(i)])) + aberto;
+  if (assinatura !== desenho) {
+    desenho = assinatura;
+    const caixa = $('#contas');
+    caixa.replaceChildren(...v.map(i => {
+      const c = el('section', 'conta'), e = estado(i);
+      c.append(el('h3', '', i.nome));
+      if (e === 'corre') {
+        const n = el('div', 'nums');
+        i.nums = ['dias', 'horas', 'min', 'seg'].map(x => { const d = el('div'), b = el('b'); d.append(b, el('span', '', x)); n.append(d); return b; });
+        c.append(n, el('p', 'quando', new Date(i.fim).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' (horário de Brasília)'));
+      } else c.append(el('p', 'quando', e === 'sem' ? 'Data a definir' : 'Chegou a hora!'));
+      if (i.texto) c.append(el('p', '', i.texto));
+      return c;
+    }));
+    if (!v.length) caixa.append(el('p', 'fala', 'Nenhuma data marcada por enquanto.'));
+    $$('[data-jogar]').forEach(b => b.hidden = !aberto);
+    $$('[data-selo]').forEach(b => b.textContent = aberto ? 'Já disponível' : 'Em breve');
+    $('[data-estado]').textContent = aberto ? 'O jogo já está aberto no Roblox. Para PC, celular e console.' : estado(itens[0]) === 'foi' ? 'Chegou a hora! Acompanhe a abertura do jogo no Discord.' : 'O jogo ainda está fechado. A data do lançamento sai primeiro no Discord. Para PC, celular e console.';
+  }
+  v.forEach(i => { if (estado(i) === 'corre' && i.nums) partes(i.fim - Date.now()).forEach((n, k) => i.nums[k].textContent = k ? dois(n) : n); });
+  const perto = v.filter(i => estado(i) === 'corre').sort((a, b) => a.fim - b.fim)[0] || v.find(i => estado(i) === 'foi') || v[0], f = $('#faixa');
+  f.hidden = !perto;
+  if (perto) {
+    const [d, hh, mm, s] = partes((perto.fim || 0) - Date.now()), e = estado(perto);
+    $('b', f).textContent = perto.nome;
+    $('strong', f).textContent = e === 'sem' ? 'Data a definir' : e === 'foi' ? 'Chegou a hora!' : (d ? d + 'd ' : '') + dois(hh) + ':' + dois(mm) + ':' + dois(s);
+  }
+}
+const le = (x, lanca) => { const t = Date.parse(x && x.data || ''); return { nome: String(x && x.nome || (lanca ? 'Lançamento do Wobble Waiter' : 'Update')), texto: String(x && x.texto || ''), fim: isNaN(t) ? null : t, lanca }; };
+desenha();
+setInterval(desenha, 1000);
+const marca = i => i.nome + i.fim;
+let lido = 0;
+function carrega() {
+  lido = Date.now();
+  return fetch('timer.json?' + lido).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    aberto = j.aberto === true;
+    itens = [le(j.lancamento, true), ...(Array.isArray(j.updates) ? j.updates : []).map(u => le(u, false))];
+    desenha();
+  });
+}
+/* abre sozinho uma vez por data marcada; sem data, so pelo botao */
+carrega().then(() => {
+  const correndo = visiveis().filter(i => estado(i) === 'corre').map(marca);
+  let vistos = []; try { vistos = JSON.parse(localStorage.getItem('madness-timer')) || []; } catch {}
+  if (!correndo.some(m => !vistos.includes(m))) return;
+  setTimeout(() => { if ($('dialog[open]')) return; abre(timer); try { localStorage.setItem('madness-timer', JSON.stringify(correndo)); } catch {} }, 1200);
+}).catch(() => {});
+/* quem deixa a pagina aberta recebe as mudancas: a cada minuto depois que a hora chega, senao a cada 10 */
+setInterval(() => { if (!document.hidden && Date.now() - lido > (!aberto && estado(itens[0]) === 'foi' ? 6e4 : 6e5)) carrega().catch(() => {}); }, 5000);
+
+/* ---- pessoas no Discord agora ---- */
+fetch('https://discord.com/api/v10/invites/F37EhEJHY2?with_counts=true').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+  const t = j.approximate_member_count ?? j.profile?.member_count, o = j.approximate_presence_count ?? j.profile?.online_count;
+  if (t > 0 && o > 0) { const v = $('#vivo'); v.textContent = o + ' online agora no Discord, de ' + t + ' membros'; v.hidden = false; }
+}).catch(() => {});
+
+/* ---- movimento ---- */
+if (!calmo) {
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('anima');
+    const o = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visto'); o.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.janela').forEach(j => o.observe(j));
+  }
+  if (matchMedia('(hover:hover)').matches) {
+    const raiz = document.documentElement.style, cartao = $('#cartao-wobble'), capa = $('.capa-bt');
+    addEventListener('pointermove', e => { raiz.setProperty('--px', (e.clientX / innerWidth * 2 - 1).toFixed(3)); raiz.setProperty('--py', (e.clientY / innerHeight * 2 - 1).toFixed(3)); }, { passive: true });
+    cartao.addEventListener('pointermove', e => { const r = capa.getBoundingClientRect(); const c = v => Math.max(-1, Math.min(1, v)); capa.style.setProperty('--rx', (c((e.clientX - r.left) / r.width * 2 - 1) * 9).toFixed(2)); capa.style.setProperty('--ry', (c((e.clientY - r.top) / r.height * 2 - 1) * -7).toFixed(2)); });
+    cartao.addEventListener('pointerleave', () => { capa.style.setProperty('--rx', 0); capa.style.setProperty('--ry', 0); });
+  }
+}
+})();
+</script>
 </body>
 </html>
